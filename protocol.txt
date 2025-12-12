@@ -1,0 +1,140 @@
+412 # success
+413 # success / context 1
+414 # success / context 2
+415 # success / context 3
+320 # unauthorized / not logged
+500 # unknow user
+501 # unknow team
+502 # unknown channel
+503 # unknow thread
+505 # already exist
+800 # wrong arguments
+XXX # nothing
+
+Context :
+O = nothing
+1 = team
+2 = channel
+3 = thread
+
+/help -> 412
+      -> 800
+
+/login  -> 412
+        -> 800
+
+/logout -> 320
+        -> 800
+        -> 412
+
+/users  -> 320
+        -> 800
+        -> 412
+
+/user   -> 320
+        -> 800
+        -> 500
+        -> 412
+
+/send   -> 320
+        -> 800
+        -> 500
+        -> 412
+
+/messages   -> 320
+            -> 800
+            -> 500
+            -> 412
+
+/subscribe  -> 320
+            -> 800
+            -> 501
+            -> 412
+
+/unsubscribe-> 320
+            -> 800
+            -> 501
+            -> 412
+
+/subscribed XXX     -> 320
+                    -> 800
+                    -> 412
+
+/subscribed [Team]  -> 320
+                    -> 800
+                    -> 501
+                    -> 412
+
+/use    -> 320
+        -> 800
+        -> XXX
+
+/create 'context: 0'    -> 320
+                        -> 800
+                        -> 505
+                        -> 412
+
+/create 'context: 1'    -> 320
+                        -> 800
+                        -> 501
+                        -> 505
+                        -> 413
+
+/create 'context: 2'    -> 320
+                        -> 800
+                        -> 501
+                        -> 502
+                        -> 505
+                        -> 414
+
+/create 'context: 3'    -> 320
+                        -> 800
+                        -> 501
+                        -> 502
+                        -> 503
+                        -> 415
+
+/list 'context: 0'  -> 320
+                    -> 800
+                    -> 412
+
+/list 'context: 1'  -> 320
+                    -> 800
+                    -> 501
+                    -> 413
+
+/list 'context: 2'  -> 320
+                    -> 800
+                    -> 501
+                    -> 502
+                    -> 414
+
+/list 'context: 3'  -> 320
+                    -> 800
+                    -> 501
+                    -> 502
+                    -> 503
+                    -> 415
+
+/info 'context: 0'  -> 320
+                    -> 800
+                    -> 412
+
+/info 'context: 1'  -> 320
+                    -> 800
+                    -> 501
+                    -> 413
+
+/info 'context: 2'  -> 320
+                    -> 800
+                    -> 501
+                    -> 502
+                    -> 414
+
+/info 'context: 3'  -> 320
+                    -> 800
+                    -> 501
+                    -> 502
+                    -> 503
+                    -> 415
+
